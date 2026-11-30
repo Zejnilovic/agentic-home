@@ -6,12 +6,9 @@ Version numbers: **major** when something is renamed or removed and existing ins
 
 A bullet can end with the issues it touches: `(#12)` means this release fixes #12, `(ref #20)` means a related change that leaves #20 open, and they combine as `(ref #20, ref #11, #12)`. When the release is out, each issue gets a comment, and the fixed ones are closed.
 
-## 0.2.1 (unreleased)
-
-- `aquasec-triage`: its description had a colon followed by a space, which YAML reads as a new key, so Copilot failed to parse the skill's frontmatter. A new test checks every kit file's frontmatter for this and similar mistakes.
-
 ## Released
 
+- [0.2.1](https://github.com/Zejnilovic/agentic-home/releases/tag/v0.2.1) (2026-11-30)
 - [0.2.0](https://github.com/Zejnilovic/agentic-home/releases/tag/v0.2.0) (2026-11-30)
 - [0.1.1](https://github.com/Zejnilovic/agentic-home/releases/tag/v0.1.1) (2026-11-01)
 - [0.1.0](https://github.com/Zejnilovic/agentic-home/releases/tag/v0.1.0) (2026-11-01)
