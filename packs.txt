@@ -3,3 +3,6 @@
 
 pack kit-authoring
   .claude/skills/kit-authoring/
+
+pack aquasec-triage
+  .claude/skills/aquasec-triage/

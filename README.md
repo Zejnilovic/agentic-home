@@ -25,6 +25,7 @@ copilot skill add ~/.claude/skills
 | Pack | What it does |
 |---|---|
 | `kit-authoring` | A skill that guides an agent through creating a kit: its purpose, packs, files, `agd check`, a trial install and the release. |
+| `aquasec-triage` | A skill that investigates the issues opened by the [AquaSec scan workflow](https://github.com/AbsaOSS/organizational-workflows/blob/master/.github/workflows/aquasec-scan.yml): checks each finding against the code, decides whether it is real, a false positive or already fixed, suggests a fix, and drafts an evidence comment for the issue. |
 
 ## Changes
 
