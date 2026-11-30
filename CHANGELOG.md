@@ -6,12 +6,8 @@ Version numbers: **major** when something is renamed or removed and existing ins
 
 A bullet can end with the issues it touches: `(#12)` means this release fixes #12, `(ref #20)` means a related change that leaves #20 open, and they combine as `(ref #20, ref #11, #12)`. When the release is out, each issue gets a comment, and the fixed ones are closed.
 
-## 0.2.0 (unreleased)
-
-- New pack `aquasec-triage`: a skill that investigates the issues the AquaSec scan from AbsaOSS/organizational-workflows opens. It checks each finding against the code, decides whether it is real, a false positive or already fixed, suggests a fix, and drafts an evidence comment, since each scan rewrites the issue body. Existing installs add it with `agd --home add aquasec-triage`.
-- `kit-authoring`: what a kit's agents need for Copilot CLI: a `model:` it recognizes, and `include-custom-instructions: true` to get `AGENTS.md` as a subagent.
-
 ## Released
 
+- [0.2.0](https://github.com/Zejnilovic/agentic-home/releases/tag/v0.2.0) (2026-11-30)
 - [0.1.1](https://github.com/Zejnilovic/agentic-home/releases/tag/v0.1.1) (2026-11-01)
 - [0.1.0](https://github.com/Zejnilovic/agentic-home/releases/tag/v0.1.0) (2026-11-01)
