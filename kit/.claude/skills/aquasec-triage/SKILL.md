@@ -15,7 +15,7 @@ The AquaSec scan (the reusable workflow `aquasec-scan.yml` in AbsaOSS/organizati
 - Each scan rewrites the body and title of the issues it matches, parents included. **Never edit an issue body: your analysis goes in a comment.**
 - The scan closes a child when its finding is gone and reopens it when the finding returns. Don't close or reopen issues yourself.
 - For `pipelineMisconfigurations`, `iacMisconfigurations` and `secrets`, the line number is part of the issue's identity. An unrelated edit that moves the line closes the issue and opens a new one, and comments and labels stay on the old one. Step 3 looks for that earlier work.
-- Waivers belong to the team: the label `sec:false-positive` or `sec:suppression` on the child, plus a comment linking a Jira ticket. You recommend one; you don't add it. If the `aquasec-suppress` skill is available, the user runs it to prepare the request for the security team.
+- Waivers belong to the team: the label `sec:false-positive` or `sec:suppression` on the child. You recommend one, with the reason in your comment; you don't add the label. If the `aquasec-suppress` skill is available, the user runs it to prepare the request for the security team.
 
 ## Steps
 
@@ -55,11 +55,14 @@ The AquaSec scan (the reusable workflow `aquasec-scan.yml` in AbsaOSS/organizati
    - **`secrets`**: Never copy the value into a comment, the report or a command. Decide whether it is a real credential or a test fixture, example or placeholder. If it may be real, stop: see "Stop and report".
 
 6. **Decide** one verdict per child:
-   - **fix**: real and exploitable here.
-   - **real, low risk**: the finding is correct but not exploitable here (feature unused, development-only, input only maintainers control). Fix it when the fix is cheap; otherwise it is a `sec:suppression` candidate.
+   - **fix**: a real mistake that this repository can reach. Fix it at any severity.
+   - **deliberate**: the code does what the rule flags on purpose, and that is correct here, such as outbound internet access a function needs. Candidate for `sec:suppression`.
+   - **not reachable**: the finding is correct, but nothing here reaches it (feature unused, development-only, input only maintainers control). Candidate for `sec:suppression`; when a cheap fix exists, such as a patch upgrade, suggest the fix instead.
    - **false positive**: the scanner is wrong about this code. A vulnerable version that is really installed is never a false positive, even when unused. Candidate for `sec:false-positive`.
    - **already fixed**: the next scan should close the issue.
    - **needs a person**: say what you couldn't find out.
+
+   Suggest a waiver only for the verdicts above that name one. Low severity is never a reason to suppress.
 
    Add a confidence, **confirmed** (you read the whole code path) or **likely** (you inferred part of it), and your own severity: critical, high, medium, low, or none for a false positive or an already fixed finding.
 
