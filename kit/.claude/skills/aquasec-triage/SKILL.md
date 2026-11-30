@@ -1,6 +1,6 @@
 ---
 name: aquasec-triage
-description: Investigate the GitHub issues that the AquaSec scan from AbsaOSS/organizational-workflows opens (label type:aquasec, titles like "[SEC:HIGH][FP=1a2b3c4d] ..."): check each finding against the code, decide whether it is real, a false positive or already fixed, suggest a fix, and draft an evidence comment for the issue. Use when asked to triage, investigate or explain AquaSec or security-scan issues in a repository.
+description: Investigate the GitHub issues that the AquaSec scan from AbsaOSS/organizational-workflows opens, labelled type:aquasec with titles starting with the severity, such as SEC:HIGH. Checks each finding against the code, decides whether it is real, a false positive or already fixed, suggests a fix, and drafts an evidence comment for the issue. Use when asked to triage, investigate or explain AquaSec or security-scan issues in a repository.
 ---
 
 <!-- From agentic-home. Kit updates replace this file except a "## This project" section at the end, which belongs to the project. Edit nothing else. -->
